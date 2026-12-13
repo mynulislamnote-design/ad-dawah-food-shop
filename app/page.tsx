@@ -228,7 +228,7 @@ export default function MealOrderApp() {
   const [extraItems, setExtraItems] = useState([
     { id: "ex1", name: "অতিরিক্ত সাদা ভাত", price: 15, count: 0 },
     { id: "ex2", name: "ডিম পোচ / ওমলেট", price: 20, count: 0 },
-    { id: "ex3", name: "স্পেশাল আলু ভর্তা (গাওয়া ঘি)", price: 10, count: 0 },
+    { id: "ex3", name: "স্পেশাল আলু ভর্তা", price: 10, count: 0 },
     { id: "ex4", name: "ঘন মসুর ডাল বাটি", price: 15, count: 0 },
     { id: "ex5", name: "শসা ও লেবুর ফ্রেশ সালাদ", price: 10, count: 0 },
   ]);
@@ -236,51 +236,51 @@ export default function MealOrderApp() {
   const [customItems, setCustomItems] = useState([
     {
       id: "c1",
-      name: "সাদা ভাত (বাসমতি চাল)",
+      name: "সাদা ভাত (Plain Rice)",
       price: 15,
       selected: true,
       img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&q=80",
-      badge: "বাসমতি",
+      badge: "ভাত",
     },
     {
       id: "c2",
-      name: "রুই মাছের জিরা ঝোল",
-      price: 60,
+      name: "মাছের ঝোল",
+      price: 35,
       selected: true,
       img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80",
       badge: "তাজা মাছ",
     },
     {
       id: "c3",
-      name: "দেশি মুরগির কষা ভুনা",
-      price: 70,
+      name: "মুরগির মাংস",
+      price: 40,
       selected: false,
       img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80",
       badge: "জনপ্রিয়",
     },
     {
       id: "c4",
-      name: "মুগ ডাল + পাঁচমিশালি সবজি",
-      price: 20,
+      name: "ডাল + সবজি",
+      price: 15,
       selected: false,
       img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80",
       badge: "ঘরোয়া",
     },
     {
       id: "c5",
-      name: "ডিম ভুনা (দেশি স্টাইল)",
-      price: 25,
+      name: "ডিম ভুনা / ভাজি",
+      price: 20,
       selected: false,
       img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&q=80",
       badge: "প্রোটিন",
     },
     {
       id: "c6",
-      name: "স্পেশাল আলু ভর্তা (গাওয়া ঘি)",
+      name: "আলু ভর্তা",
       price: 10,
       selected: false,
       img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80",
-      badge: "ঘি ভাজা",
+      badge: "ভর্তা",
     },
   ]);
 
@@ -393,48 +393,49 @@ export default function MealOrderApp() {
         ? 0
         : adminDeliveryCharge;
 
+  // আপনার নতুন ৭ দিনের রুটিন সাইকেল (শনি-মঙ্গল, রবি-বুধ, সোম-বৃহস্পতি, শুক্র আলাদা)
   const fullWeekRoutine = [
     {
       day: "শনিবার",
-      breakfast: "ভুনা খিচুড়ি + ডিম ভুনা",
-      lunch: "রুই মাছের ঝোল + ডাল + ভাত",
-      dinner: "ডিম ভুনা + আলু ভর্তা + ভাত",
+      breakfast: "ভুনা খিচুড়ি + ডিম (৳৩০)",
+      lunch: "মাছ, ভাত + ডাল (৳৬০)",
+      dinner: "ভাত + সবজি বা ঘাঁটি (৳৩০)",
     },
     {
       day: "রবিবার",
-      breakfast: "গরম পরোটা + ডিম ভাজি",
-      lunch: "ডিম ভুনা + ঘন ডাল + ভাত",
-      dinner: "ভুনা খিচুড়ি + বেগুন ভাজি",
+      breakfast: "পরোটা + ডাল (৳৩০)",
+      lunch: "মুরগি + ভাত + সবজি (৳৬০)",
+      dinner: "খিচুড়ি + ডিম ভাজা (৳৩০)",
     },
     {
       day: "সোমবার",
-      breakfast: "ভুনা খিচুড়ি + ডিম ভাজি",
-      lunch: "দেশি মুরগির ঝোল + ডাল + ভাত",
-      dinner: "ডিম ভুনা + আলু ভর্তা + ভাত",
+      breakfast: "খিচুড়ি + ভর্তা (৳৩০)",
+      lunch: "ডিম ভুনা + ভাত + ডাল (৳৬০)",
+      dinner: "ভাত + মাছ ঘাঁটি (৳৩০)",
     },
     {
       day: "মঙ্গলবার",
-      breakfast: "গরম পরোটা + ডাল-ভাজি",
-      lunch: "রুই মাছের ঝোল + সবজি + ভাত",
-      dinner: "ভুনা খিচুড়ি + ডিম ভাজি",
+      breakfast: "ভুনা খিচুড়ি + ডিম (৳৩০)",
+      lunch: "মাছ, ভাত + ডাল (৳৬০)",
+      dinner: "ভাত + সবজি বা ঘাঁটি (৳৩০)",
     },
     {
       day: "বুধবার",
-      breakfast: "ভুনা খিচুড়ি + ডিম ভুনা",
-      lunch: "ডিম ভুনা + ঘন ডাল + ভাত",
-      dinner: "দেশি মুরগির ঝোল + ভাত",
+      breakfast: "পরোটা + ডাল (৳৩০)",
+      lunch: "মুরগি + ভাত + সবজি (৳৬০)",
+      dinner: "খিচুড়ি + ডিম ভাজা (৳৩০)",
     },
     {
       day: "বৃহস্পতিবার",
-      breakfast: "গরম পরোটা + ডিম ভাজি",
-      lunch: "দেশি মুরগির ঝোল + ডাল + ভাত",
-      dinner: "ডিম ভুনা + আলু ভর্তা + ভাত",
+      breakfast: "খিচুড়ি + ভর্তা (৳৩০)",
+      lunch: "ডিম ভুনা + ভাত + ডাল (৳৬০)",
+      dinner: "ভাত + মাছ ঘাঁটি (৳৩০)",
     },
     {
-      day: "শুক্রবার (জুম্মা স্পেশাল)",
-      breakfast: "ভুনা খিচুড়ি + ডিম ভুনা",
-      lunch: "শাহী বিফ দম বিরিয়ানি + বোরহানি",
-      dinner: "ডিম ভুনা + খিচুড়ি",
+      day: "শুক্রবার (স্পেশাল)",
+      breakfast: "পরোটা + ডাল (৳৩০)",
+      lunch: "চিকেন বিরিয়ানি + সালাদ (৳৬০)",
+      dinner: "ভাত + ডিম ভাজি ঝোল (৳৩০)",
     },
   ];
 
@@ -509,13 +510,15 @@ export default function MealOrderApp() {
   let calculatedMealTotal = 0;
   let packageSummaryTitle = "";
 
+  // নতুন রেট অনুযায়ী মূল্য হিসাব: সকাল ৩০৳, দুপুর ৬০৳, রাত ৩০৳ (মোট ১২০৳ প্রতিদিন)
   if (selectedPackage === "REGULAR") {
     const regularMealsCost =
-      totalBreakfasts * 40 + totalLunches * 80 + totalDinners * 60;
+      totalBreakfasts * 30 + totalLunches * 60 + totalDinners * 30;
+
     let discount = 0;
-    if (quickPreset === "7DAYS") discount = 60;
-    if (quickPreset === "15DAYS") discount = 150;
-    if (quickPreset === "30DAYS") discount = 350;
+    if (quickPreset === "7DAYS") discount = 40;
+    if (quickPreset === "15DAYS") discount = 100;
+    if (quickPreset === "30DAYS") discount = 200;
 
     calculatedMealTotal =
       Math.max(0, regularMealsCost - discount) + totalExtrasCost;
@@ -795,12 +798,11 @@ export default function MealOrderApp() {
 
       {/* মূল কন্টেন্ট */}
       <main className="max-w-md mx-auto px-4 mt-3 space-y-4">
-        {/* ভিডিও টিউটোরিয়াল বাটন (ব্যাকগ্রাউন্ডে প্রিমিয়াম খাবারের ছবি সহ) */}
+        {/* ভিডিও টিউটোরিয়াল বাটন */}
         <div
           onClick={() => setIsVideoModalOpen(true)}
           className="relative overflow-hidden rounded-2xl p-4 shadow-md flex items-center justify-between text-white cursor-pointer hover:shadow-lg transition-all active:scale-[0.99] border border-amber-300/40"
         >
-          {/* ব্যাকগ্রাউন্ড ইমেজ ও ডার্ক ওভারলে */}
           <div className="absolute inset-0 z-0">
             <img
               src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80"
@@ -810,7 +812,6 @@ export default function MealOrderApp() {
             <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/60"></div>
           </div>
 
-          {/* কন্টেন্ট */}
           <div className="relative z-10 flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-amber-500/90 backdrop-blur-md flex items-center justify-center shadow-inner shrink-0 animate-pulse text-white">
               <Play className="w-5 h-5 fill-white ml-0.5" />
@@ -884,13 +885,8 @@ export default function MealOrderApp() {
           </button>
         </div>
 
-        {/* রেগুলার প্যাকেজ হলে রুটিন ফুড কার্ড শো করবে */}
-        {selectedPackage === "REGULAR" ? (
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden hidden">
-            {/* বড় ফুড কার্ডটি রিমুভ করা হয়েছে */}
-          </div>
-        ) : (
-          /* কাস্টম প্লেট গ্রিড ভিউ */
+        {/* কাস্টম প্লেট গ্রিড ভিউ */}
+        {selectedPackage === "CUSTOM" && (
           <div className="space-y-3">
             <div className="flex items-center justify-between px-1">
               <h3 className="text-xs font-bold text-slate-700">
@@ -1129,7 +1125,7 @@ export default function MealOrderApp() {
                           </span>
                         </div>
 
-                        {/* সকাল, দুপুর, রাত টগল */}
+                        {/* সকাল (৩০৳), দুপুর (৬০৳), রাত (৩০৳) টগল */}
                         <div className="flex gap-1">
                           <button
                             type="button"
@@ -1142,7 +1138,7 @@ export default function MealOrderApp() {
                                 : "bg-white text-slate-400 border-slate-200"
                             }`}
                           >
-                            সকাল
+                            সকাল (৳৩০)
                           </button>
                           <button
                             type="button"
@@ -1155,7 +1151,7 @@ export default function MealOrderApp() {
                                 : "bg-white text-slate-400 border-slate-200"
                             }`}
                           >
-                            দুপুর
+                            দুপুর (৳৬০)
                           </button>
                           <button
                             type="button"
@@ -1168,7 +1164,7 @@ export default function MealOrderApp() {
                                 : "bg-white text-slate-400 border-slate-200"
                             }`}
                           >
-                            রাত
+                            রাত (৳৩০)
                           </button>
                         </div>
                       </div>
@@ -1391,19 +1387,7 @@ export default function MealOrderApp() {
 
           <button
             type="button"
-            onClick={() => {
-              if (selectedDatesList.length === 0 || totalMealSlotsCount === 0) {
-                alert(
-                  "অনুগ্রহ করে অন্তত একটি দিন এবং বেলার খাবার সিলেক্ট করুন!",
-                );
-                return;
-              }
-              if (!isLoggedIn) {
-                setIsLoginModalOpen(true);
-              } else {
-                setIsCheckoutOpen(true);
-              }
-            }}
+            onClick={handleProceedToCheckout}
             className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold py-3 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-sm"
           >
             <ShoppingBag className="w-4 h-4" />
@@ -1546,7 +1530,7 @@ export default function MealOrderApp() {
             <form onSubmit={handleRechargeSubmit} className="space-y-3">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
-                  টাকার পরিমাণ (নিজের মতো লিখুন):
+                  টাকার পরিমাণ:
                 </label>
                 <div className="relative">
                   <span className="absolute left-3 top-2.5 text-xs font-bold text-slate-400">
@@ -1851,62 +1835,6 @@ export default function MealOrderApp() {
                 allowFullScreen
               ></iframe>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* ৭ দিনের রুটিন মেনু লিস্ট দেখার পপআপ মডাল */}
-      {isRoutineModalOpen && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl animate-in zoom-in-95">
-            <div className="flex items-center justify-between border-b pb-3">
-              <div>
-                <h3 className="font-extrabold text-slate-900 text-base">
-                  ৭ দিনের রুটিন মেনু তালিকা
-                </h3>
-                <p className="text-[11px] text-slate-500">
-                  আমাদের সুষম ও পুষ্টিকর সাপ্তাহিক খাবার সাইকেল
-                </p>
-              </div>
-              <button
-                onClick={() => setIsRoutineModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-2.5">
-              {fullWeekRoutine.map((routine, idx) => (
-                <div
-                  key={idx}
-                  className="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1"
-                >
-                  <span className="text-xs font-black text-emerald-800 bg-emerald-100/70 px-2.5 py-0.5 rounded-full inline-block">
-                    {routine.day}
-                  </span>
-                  <div className="text-xs text-slate-700 space-y-0.5 pt-1">
-                    <p>
-                      <strong>☀️ সকাল:</strong> {routine.breakfast}
-                    </p>
-                    <p>
-                      <strong>🍛 দুপুর:</strong> {routine.lunch}
-                    </p>
-                    <p>
-                      <strong>🌙 রাত:</strong> {routine.dinner}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setIsRoutineModalOpen(false)}
-              className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-2xl text-xs transition-all shadow-md"
-            >
-              বন্ধ করুন
-            </button>
           </div>
         </div>
       )}
